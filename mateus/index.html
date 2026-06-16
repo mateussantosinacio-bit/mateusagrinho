@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agrinho - Agricultura Sustentável</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f0fff0;
+    margin:0;
+    padding:0;
+    text-align:center;
+}
+
+header{
+    background:#2e8b57;
+    color:white;
+    padding:20px;
+}
+
+section{
+    padding:20px;
+}
+
+img{
+    width:80%;
+    max-width:700px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+.quiz{
+    background:white;
+    width:80%;
+    max-width:600px;
+    margin:auto;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+button{
+    background:#2e8b57;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    margin-top:15px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#246b45;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌱 Agricultura Sustentável</h1>
+    <p>Projeto Agrinho 2026</p>
+</header>
+
+<section>
+    <h2>O que é Agricultura Sustentável?</h2>
+    <p>
+        A agricultura sustentável busca produzir alimentos de forma eficiente,
+        preservando o meio ambiente, economizando recursos naturais e garantindo
+        qualidade de vida para as futuras gerações.
+    </p>
+
+    <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1200"
+         alt="Agricultura Sustentável">
+</section>
+
+<section>
+    <h2>📊 Benefícios das Práticas Sustentáveis</h2>
+
+    <canvas id="grafico" width="400" height="200"></canvas>
+</section>
+
+<section class="quiz">
+    <h2>❓ Quiz da Sustentabilidade</h2>
+
+    <p><strong>1. Qual prática ajuda a conservar o solo?</strong></p>
+    <input type="radio" name="q1" value="certo"> Rotação de culturas<br>
+    <input type="radio" name="q1" value="errado"> Queimada frequente<br><br>
+
+    <p><strong>2. O uso consciente da água é importante?</strong></p>
+    <input type="radio" name="q2" value="certo"> Sim<br>
+    <input type="radio" name="q2" value="errado"> Não<br><br>
+
+    <p><strong>3. A agricultura sustentável protege o meio ambiente?</strong></p>
+    <input type="radio" name="q3" value="certo"> Sim<br>
+    <input type="radio" name="q3" value="errado"> Não<br><br>
+
+    <button onclick="corrigirQuiz()">Ver Resultado</button>
+
+    <h3 id="resultado"></h3>
+</section>
+
+<script>
+// Gráfico
+const ctx = document.getElementById('grafico');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: [
+            'Economia de Água',
+            'Preservação do Solo',
+            'Menos Poluição',
+            'Maior Biodiversidade'
+        ],
+        datasets: [{
+            label: 'Impacto Positivo (%)',
+            data: [90, 85, 80, 75],
+            backgroundColor: [
+                '#4CAF50',
+                '#8BC34A',
+                '#66BB6A',
+                '#2E7D32'
+            ]
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: false
+            }
+        }
+    }
+});
+
+// Quiz
+function corrigirQuiz() {
+    let pontos = 0;
+
+    const respostas = document.querySelectorAll('input[type="radio"]:checked');
+
+    respostas.forEach(r => {
+        if(r.value === "certo"){
+            pontos++;
+        }
+    });
+
+    document.getElementById("resultado").innerHTML =
+        "Você acertou " + pontos + " de 3 questões! 🌿";
+}
+</script>
+
+</body>
+</html>
